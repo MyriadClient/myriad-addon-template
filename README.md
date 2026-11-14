@@ -1,14 +1,15 @@
 # My Addon
 
 A starting point for a [Myriad](https://myriadclient.dev/) addon (see the [developer docs](https://myriadclient.dev/docs/develop)). It has a module, a mixin-driven module and a
-HUD element. It targets Minecraft 26.2 on Fabric with Mojang names, and needs JDK 25+.
+HUD element. It targets Minecraft 26.3 on Fabric with Mojang names, and needs JDK 25+.
 
 1. Rename things: the mod id `my-addon` (in `fabric.mod.json`, `settings.gradle`, the mixin config's file name and
    the `assets/my-addon/` folder), the package `com.example.addon`, and the class `MyAddon`. Replace the blueprint
    `icon.png` with your own (Myriad's addons use one outlined square, a link of Myriad's logo, in their own
    colours). Point `contact.sources` in `fabric.mod.json` at your GitHub repository: Myriad offers players your new
-   GitHub releases (tag `v<version>`, with the jar attached) as updates.
-2. `./gradlew runClient` starts the game with Myriad, Myriad Essentials and your addon (`-PopenDesktop` opens the
+   GitHub releases (tag `v<version>`, with the jar attached) as updates; a `Minecraft: ~26.3` line in a release's notes
+   offers it only to players on that Minecraft version.
+2. `./gradlew runClient` starts the game with Myriad, Myriad Essentials and your addon (`-PopenUi` opens the
    menu on the title screen). `./gradlew build` writes your jar to `build/libs/`. The build runs on Myriad's Gradle
    plugin, from its maven (`https://maven.myriadclient.dev/releases`): its version in `build.gradle` is the Myriad
    release you build against, and it brings Minecraft, Fabric and Myriad at that release's versions, the dev client
