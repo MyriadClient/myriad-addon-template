@@ -43,3 +43,7 @@ replay_*.log
 
 
 logs/
+
+# signing keys: never in git (generateSigningKey writes them under build/signing)
+myriad-signing-key-*.txt
+*.key
