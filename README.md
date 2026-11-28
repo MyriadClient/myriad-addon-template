@@ -132,7 +132,7 @@ named as the update source, and ask for it in `fabric.mod.json`:
 "custom": { "myriad": { "updates": "you/my-addon", "access": "invite", "keys": ["...", "..."] } }
 ```
 Check it with `./gradlew libraryCheck -PinviteOnly` (a few things can't be used, like bundled jars or native code).
-Players enter a code you give them in their Addons window (**Add from link or code**). Unlisted, it's in no public
+Players enter a code you give them in their Addons window (**Manually Add**). Unlisted, it's in no public
 list or index at all, and the code alone finds and installs it. You manage codes and access with your signing key:
 ```bash
 ./gradlew libraryInvite -Paction=create -Puses=5 -Pdays=14 -Plabel=testers   # a code, shown once
