@@ -132,7 +132,8 @@ named as the update source, and ask for it in `fabric.mod.json`:
 "custom": { "myriad": { "updates": "you/my-addon", "access": "invite", "keys": ["...", "..."] } }
 ```
 Check it with `./gradlew libraryCheck -PinviteOnly` (a few things can't be used, like bundled jars or native code).
-Players enter a code you give them in their Addons window. You manage codes and access with your signing key:
+Players enter a code you give them in their Addons window (**Add from link or code**). Unlisted, it's in no public
+list or index at all, and the code alone finds and installs it. You manage codes and access with your signing key:
 ```bash
 ./gradlew libraryInvite -Paction=create -Puses=5 -Pdays=14 -Plabel=testers   # a code, shown once
 ./gradlew libraryInvite -Paction=list                                         # your codes and their uses left
@@ -140,6 +141,7 @@ Players enter a code you give them in their Addons window. You manage codes and 
 ./gradlew libraryInvite -Paction=revoke-grant -Pplayer=<uuid>                 # that player loses access
 ./gradlew libraryInvite -Paction=restore-grant -Pplayer=<uuid>                # and gets it back
 ./gradlew libraryInvite -Paction=revoke-all -Pinvite=<n>                      # a leaked code, and everyone it let in
+./gradlew libraryInvite -Paction=listed -Plisted=no                           # unlisted: found only with a code
 ```
 The key comes from `MYRIAD_SIGNING_KEY` (or `-PmyriadSigningKeyFile=<file>`, asking for its passphrase). Invite-only
 is a licensing feature, not copy protection: [what it does and doesn't do](https://myriadclient.dev/docs/develop/library#invite-only-addons).
