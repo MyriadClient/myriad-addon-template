@@ -143,7 +143,9 @@ list or index at all, and the code alone finds and installs it. You manage codes
 ./gradlew libraryInvite -Paction=revoke-all -Pinvite=<n>                      # a leaked code, and everyone it let in
 ./gradlew libraryInvite -Paction=listed -Plisted=no                           # unlisted: found only with a code
 ```
-The key comes from `MYRIAD_SIGNING_KEY` (or `-PmyriadSigningKeyFile=<file>`, asking for its passphrase). Invite-only
+The key comes from `MYRIAD_SIGNING_KEY` (or `-PmyriadSigningKeyFile=<file>`, asking for its passphrase). Or skip the
+terminal: the [developer dashboard](https://myriadclient.dev/dashboard/) does the same from a web page, signed in with
+the GitHub account that owns this repository (two-factor on); `-Paction=dashboard -Pdashboard=off` keeps it to your key. Invite-only
 is a licensing feature, not copy protection: [what it does and doesn't do](https://myriadclient.dev/docs/develop/library#invite-only-addons).
 
 The template is CC0, so your addon can use any license.
