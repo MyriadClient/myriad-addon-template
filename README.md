@@ -51,9 +51,11 @@ page can hand your players a different jar. The commands below use the [GitHub C
    It prints your public key, its fingerprint, and where it wrote the private key
    (`build/signing/myriad-signing-key-<fingerprint>.txt`). The private key is never printed: don't open or print the
    file either, just pass its path.
-2. Add the public key to `fabric.mod.json`, next to `depends`:
+2. Make a second key the same way, as a **spare**: keep its file in your password manager only (never in GitHub). If
+   you ever lose the first key, the spare still proves the addon is yours, and the Myriad Library asks for one.
+   Add both public keys to `fabric.mod.json`, next to `depends`:
    ```json
-   "custom": { "myriad": { "keys": ["ed25519:<the public key it printed>"] } }
+   "custom": { "myriad": { "keys": ["ed25519:<the key you sign with>", "ed25519:<your spare>"] } }
    ```
 3. Make a `release` environment that only `v*` tags can use and that waits for your approval (Settings, Environments,
    or):
@@ -71,8 +73,8 @@ page can hand your players a different jar. The commands below use the [GitHub C
    ```bash
    gh secret set MYRIAD_SIGNING_KEY --env release < build/signing/myriad-signing-key-<fingerprint>.txt
    ```
-5. Keep a copy of the key file in your password manager (GitHub never shows a secret again, and without the key your
-   players would have to reinstall by hand to take another update), then delete it:
+5. Keep a copy of both key files in your password manager (GitHub never shows a secret again, and without the key
+   your players would have to reinstall by hand to take another update), then delete them:
    `rm build/signing/myriad-signing-key-*.txt`.
 6. Publish the fingerprint (in your README, say): players adding your addon from its link see it and can compare.
 
@@ -102,5 +104,44 @@ release job reads it to fetch the matching signer.
 
 Changing keys, losing a key, signing by hand, and hosting your own update feed (for a private addon) are in
 [Publishing](https://myriadclient.dev/docs/develop/publishing).
+
+## The Myriad Library
+
+The Library is the list of addons players find in Myriad's Addons window, with one-click install. Listing is free and
+needs no account: the [Library docs](https://myriadclient.dev/docs/develop/library) have the details.
+
+1. **Check first.** Build, then run the Library's own review on your jar:
+   ```bash
+   ./gradlew libraryCheck
+   ```
+   It fails on anything that would keep your addon from being listed (one key instead of two, a reserved id) and lists
+   what Myriad's maintainer will look at before your first listing (web addresses your addon names, network code,
+   and so on). Those aren't failures; they're what a person reads.
+2. **Install the Myriad Library GitHub App** on this repository (only this one). It reads your source and releases
+   and reports back as a check on each release; it can't push or change anything.
+3. **Release as usual** (above). A "Myriad Library" check appears on the release's commit. A new addon waits for the
+   maintainer's review; after that, releases are listed automatically, usually within minutes.
+
+**Closed source.** Keep the source private and publish releases in a separate public repository that
+`fabric.mod.json` names as its update source (`"custom": { "myriad": { "updates": "you/my-addon-releases" } }`). Each
+release is reviewed by the maintainer. See [the docs](https://myriadclient.dev/docs/develop/library#closed-source-addons).
+
+**Invite-only.** For an addon only the players you choose can install: source and releases in one private repository
+named as the update source, and ask for it in `fabric.mod.json`:
+```json
+"custom": { "myriad": { "updates": "you/my-addon", "access": "invite", "keys": ["...", "..."] } }
+```
+Check it with `./gradlew libraryCheck -PinviteOnly` (a few things can't be used, like bundled jars or native code).
+Players enter a code you give them in their Addons window. You manage codes and access with your signing key:
+```bash
+./gradlew libraryInvite -Paction=create -Puses=5 -Pdays=14 -Plabel=testers   # a code, shown once
+./gradlew libraryInvite -Paction=list                                         # your codes and their uses left
+./gradlew libraryInvite -Paction=grants                                       # who has access
+./gradlew libraryInvite -Paction=revoke-grant -Pplayer=<uuid>                 # that player loses access
+./gradlew libraryInvite -Paction=restore-grant -Pplayer=<uuid>                # and gets it back
+./gradlew libraryInvite -Paction=revoke-all -Pinvite=<n>                      # a leaked code, and everyone it let in
+```
+The key comes from `MYRIAD_SIGNING_KEY` (or `-PmyriadSigningKeyFile=<file>`, asking for its passphrase). Invite-only
+is a licensing feature, not copy protection: [what it does and doesn't do](https://myriadclient.dev/docs/develop/library#invite-only-addons).
 
 The template is CC0, so your addon can use any license.
