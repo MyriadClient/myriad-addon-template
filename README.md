@@ -49,8 +49,9 @@ page can hand your players a different jar. The commands below use the [GitHub C
    ./gradlew generateSigningKey
    ```
    It prints your public key, its fingerprint, and where it wrote the private key
-   (`build/signing/myriad-signing-key-<fingerprint>.txt`). The private key is never printed: don't open or print the
-   file either, just pass its path.
+   (`~/.myriad-keys/<project>/myriad-signing-key-<fingerprint>.txt`, readable only by you and outside the project, so
+   a `clean` can't delete it and git never sees it; `-PsigningKeyDir=<folder>` picks another place). The private key
+   is never printed: don't open or print the file either, just pass its path.
 2. Make a second key the same way, as a **spare**: keep its file in your password manager only (never in GitHub). If
    you ever lose the first key, the spare still proves the addon is yours, and the Myriad Library asks for one.
    Add both public keys to `fabric.mod.json`, next to `depends`:
@@ -71,11 +72,11 @@ page can hand your players a different jar. The commands below use the [GitHub C
    signed.
 4. Store the private key as the environment's secret, straight from the file:
    ```bash
-   gh secret set MYRIAD_SIGNING_KEY --env release < build/signing/myriad-signing-key-<fingerprint>.txt
+   gh secret set MYRIAD_SIGNING_KEY --env release < ~/.myriad-keys/<project>/myriad-signing-key-<fingerprint>.txt
    ```
 5. Keep a copy of both key files in your password manager (GitHub never shows a secret again, and without the key
    your players would have to reinstall by hand to take another update), then delete them:
-   `rm build/signing/myriad-signing-key-*.txt`.
+   `rm -r ~/.myriad-keys/<project>`.
 6. Publish the fingerprint (in your README, say): players adding your addon from its link see it and can compare.
 
 Never commit the key or paste it anywhere but the secret: anyone holding it can sign releases as you. `.gitignore`
@@ -117,7 +118,8 @@ needs no account: the [Library docs](https://myriadclient.dev/docs/develop/libra
    It fails on anything that would keep your addon from being listed (one key instead of two, a reserved id) and lists
    what Myriad's maintainer will look at before your first listing (web addresses your addon names, network code,
    and so on). Those aren't failures; they're what a person reads.
-2. **Install the Myriad Library GitHub App** on this repository (only this one). It reads your source and releases
+2. **Install the [Myriad Library GitHub App](https://github.com/apps/myriad-library/installations/new)** on this repository
+   (only this one). It reads your source and releases
    and reports back as a check on each release; it can't push or change anything.
 3. **Release as usual** (above). A "Myriad Library" check appears on the release's commit. A new addon waits for the
    maintainer's review; after that, releases are listed automatically, usually within minutes.

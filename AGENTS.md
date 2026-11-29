@@ -30,7 +30,7 @@ an index for language models is at https://myriadclient.dev/llms.txt.
 Follow [README.md § Releasing](README.md#releasing) exactly. For an agent in particular:
 
 - **Never read, print, log, commit or paste the private signing key.** It lives in
-  `build/signing/myriad-signing-key-<fingerprint>.txt` only until it's stored; pass the path to
+  `~/.myriad-keys/<project>/myriad-signing-key-<fingerprint>.txt` only until it's stored; pass the path to
   `gh secret set MYRIAD_SIGNING_KEY --env release < <path>`, never its contents. Don't `cat` it, don't put it in a
   command's arguments, don't copy it into chat.
 - Ask the developer before making a key, changing `custom.myriad.keys` in `fabric.mod.json`, creating the environment,
