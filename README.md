@@ -17,8 +17,11 @@ HUD element. It targets Minecraft 26.3 on Fabric with Mojang names, and needs JD
    release you build against, and it brings Minecraft, Fabric and Myriad at that release's versions, the dev client
    and the check that you use only Myriad's API ([Setting up](https://myriadclient.dev/docs/develop/setup) lists all
    it does). To build against unreleased Myriad changes, build core's jar in a Myriad checkout next to this one
-   (`./gradlew :core:jar`) and build here with `-PcoreDir=../myriad`.
-3. To smoke-test every module, append `selftest` to `run/myriad-dev-inbox` while the game is in a world: each module
+   (`./gradlew :core:jar :core:testKitJar`) and build here with `-PcoreDir=../myriad`.
+3. Run `./gradlew test` for a headless test of the Greeter module. Generate a module and a matching test with
+   `./gradlew createModule createTest -Pmodule=com.example.addon.modules.Waypoints`. Register the new module in
+   `MyAddon.initialize` and run `./gradlew build`. Both tasks refuse to overwrite existing files.
+4. To smoke-test every module, append `selftest` to `run/myriad-dev-inbox` while the game is in a world: each module
    is turned on for a second and off again, and the log reports any that failed or whose handlers threw. The file
    takes any Myriad command too (`.toggle greeter on`), and Myriad's `tools/grim-test/` drives it against a local
    Grim server.
